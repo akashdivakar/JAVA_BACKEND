@@ -11,7 +11,7 @@ public class DashboardServlet extends HttpServlet {
         HttpSession session = request.getSession(false);
 
         if (session == null || session.getAttribute("user") == null) {
-            // browser sent an old session ID, so the session has expired
+
             if (request.getRequestedSessionId() != null) {
                 response.sendRedirect("LoginServlet?expired=true");
             } else {

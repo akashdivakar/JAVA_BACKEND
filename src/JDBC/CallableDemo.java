@@ -7,7 +7,7 @@ public class CallableDemo {
                 "root", System.getenv("DB_PASSWORD"));
         Statement st = con.createStatement();
 
-        // Create the stored procedures
+        
         st.execute("DROP PROCEDURE IF EXISTS addStudent");
         st.execute("CREATE PROCEDURE addStudent(IN p_id INT, IN p_name VARCHAR(50), "
                 + "IN p_mark INT, IN p_city VARCHAR(30)) "
@@ -25,7 +25,7 @@ public class CallableDemo {
         st.execute("CREATE PROCEDURE getMark(IN p_id INT, OUT p_mark INT) "
                 + "SELECT mark INTO p_mark FROM student WHERE id = p_id");
 
-        // 1. Insert
+        
         CallableStatement cs = con.prepareCall("{call addStudent(?, ?, ?, ?)}");
         cs.setInt(1, 201);
         cs.setString(2, "Divya");
@@ -34,14 +34,14 @@ public class CallableDemo {
         cs.executeUpdate();
         System.out.println("Inserted");
 
-        // 2. Update
+        
         cs = con.prepareCall("{call updateMark(?, ?)}");
         cs.setInt(1, 201);
         cs.setInt(2, 90);
         cs.executeUpdate();
         System.out.println("Updated");
 
-        // 4. Display using IN parameter
+        
         cs = con.prepareCall("{call showStudent(?)}");
         cs.setInt(1, 201);
         ResultSet rs = cs.executeQuery();
@@ -50,14 +50,13 @@ public class CallableDemo {
                     + rs.getInt("mark") + " " + rs.getString("city"));
         }
 
-        // 5. Get mark using OUT parameter
+        
         cs = con.prepareCall("{call getMark(?, ?)}");
         cs.setInt(1, 201);
         cs.registerOutParameter(2, Types.INTEGER);
         cs.execute();
         System.out.println("Mark: " + cs.getInt(2));
 
-        // 3. Delete (done last so the record can be displayed first)
         cs = con.prepareCall("{call deleteStudent(?)}");
         cs.setInt(1, 201);
         cs.executeUpdate();

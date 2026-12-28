@@ -9,7 +9,7 @@ public class WelcomeServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = request.getSession(false);
 
-        // block users who did not log in
+        
         if (session == null || session.getAttribute("user") == null) {
             response.sendRedirect("login.html");
             return;

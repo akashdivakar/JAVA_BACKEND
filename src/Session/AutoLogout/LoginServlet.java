@@ -35,7 +35,7 @@ public class LoginServlet extends HttpServlet {
         if ("student".equals(username) && "1234".equals(password)) {
             HttpSession session = request.getSession();
             session.setAttribute("user", username);
-            session.setMaxInactiveInterval(120);   // 120 seconds
+            session.setMaxInactiveInterval(120);   
             response.sendRedirect("DashboardServlet");
         } else {
             response.sendRedirect("LoginServlet?invalid=true");

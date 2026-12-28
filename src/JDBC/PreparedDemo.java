@@ -8,7 +8,7 @@ public class PreparedDemo {
                 "root", System.getenv("DB_PASSWORD"));
         Scanner sc = new Scanner(System.in);
 
-        // 1. Insert
+    
         System.out.print("Enter id, name, mark, city: ");
         PreparedStatement ps = con.prepareStatement("INSERT INTO student VALUES (?, ?, ?, ?)");
         ps.setInt(1, sc.nextInt());
@@ -18,7 +18,7 @@ public class PreparedDemo {
         ps.executeUpdate();
         System.out.println("Inserted");
 
-        // 2. Update mark
+    
         System.out.print("Enter id and new mark: ");
         int id = sc.nextInt();
         int mark = sc.nextInt();
@@ -27,7 +27,7 @@ public class PreparedDemo {
         ps.setInt(2, id);
         System.out.println(ps.executeUpdate() + " row updated");
 
-        // 3. Display by ID
+
         System.out.print("Enter id to display: ");
         ps = con.prepareStatement("SELECT * FROM student WHERE id = ?");
         ps.setInt(1, sc.nextInt());
@@ -39,7 +39,7 @@ public class PreparedDemo {
             System.out.println("Student not found");
         }
 
-        // 4. Display by city
+        
         System.out.print("Enter city: ");
         ps = con.prepareStatement("SELECT * FROM student WHERE city = ?");
         ps.setString(1, sc.next());
@@ -48,7 +48,7 @@ public class PreparedDemo {
             System.out.println(rs.getInt("id") + " " + rs.getString("name"));
         }
 
-        // 5. Delete
+
         System.out.print("Enter id to delete: ");
         ps = con.prepareStatement("DELETE FROM student WHERE id = ?");
         ps.setInt(1, sc.nextInt());
